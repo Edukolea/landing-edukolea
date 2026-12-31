@@ -3,8 +3,8 @@
 ## Implementado
 
 - Next.js App Router en Vercel; formulario en `/api/contacto/` con Nodemailer.
-- Título: `AulaLista IA | Sesiones de aprendizaje con IA · EduKole`.
-- Descripción centrada en sesiones de aprendizaje, AulaLista IA, docentes y colegios.
+- Título: `EduKole | Revisión de sesiones de aprendizaje con IA para directores`.
+- Descripción centrada en directores y equipos directivos que revisan las sesiones de aprendizaje de sus docentes según el CNEB (actualizado el 31/12/2026). La imagen Open Graph (`og-edukole.png`) todavía muestra el mensaje anterior para docentes y conviene rediseñarla.
 - URL canónica: `https://edukolea.com/`; idioma español; un H1 y encabezados semánticos.
 - Open Graph y Twitter con imagen de marca de 1200 × 630; favicon e icono Apple.
 - Datos estructurados JSON-LD: Organization, WebSite y WebPage, con referencias coherentes y datos públicos reales. No se añaden reseñas, precios ni resultados inventados.

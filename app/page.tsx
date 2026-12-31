@@ -1,6 +1,8 @@
 import {
   Header,
   Hero,
+  LeaderChallenge,
+  HowItWorks,
   MvpVideo,
   Services,
   About,
@@ -22,8 +24,10 @@ export default function Home() {
       <Header />
       <main id="contenido" tabIndex={-1}>
         <Motion><Hero />
-        <MvpVideo />
+        <LeaderChallenge />
+        <HowItWorks />
         <Services />
+        <MvpVideo />
         <About />
         <Allies />
         <DemoSteps />

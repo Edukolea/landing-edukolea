@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { services, contactEmail } from "../lib/content";
+import { moreServices, featuredService, leaderFacts, contactEmail } from "../lib/content";
 import { ContactLink, DemoLink } from "./actions";
 import { VideoPlayer } from "./video-player";
 import styles from "./landing.module.css";
@@ -25,7 +25,10 @@ export function Header() {
       <div className={styles.navInner}>
         <Brand />
         <nav aria-label="Navegación principal">
-          <a href="#servicios" className={styles.navService}>
+          <a href="#como-funciona" className={styles.navService}>
+            Cómo funciona
+          </a>
+          <a href="#servicios" className={styles.navExtra}>
             Servicios
           </a>
           <a href="#nosotros" className={styles.navExtra}>
@@ -49,27 +52,28 @@ export function Hero() {
     >
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>
-          <span className={styles.dot} /> EDUCACIÓN CON MÁS POSIBILIDADES
+          <span className={styles.dot} /> PARA DIRECTORES Y EQUIPOS DIRECTIVOS
         </p>
         <h1 id="hero-title">
-          Crea sesiones de aprendizaje{" "}
+          Revisa las sesiones de tu colegio{" "}
           <span className={styles.serif}>con apoyo de IA</span>
         </h1>
         <p className={styles.heroDescription}>
-          La inteligencia artificial abre posibilidades.{" "}
-          <strong>Tu mirada docente les da sentido.</strong> Conoce AulaLista IA
-          y descubre una nueva forma de preparar tus sesiones.
+          EduKole revisa las sesiones de tus docentes según el CNEB y el
+          contexto de tu institución, y te entrega observaciones fundamentadas.{" "}
+          <strong>La decisión final siempre es tuya.</strong>
         </p>
         <div className={styles.heroActions}>
-          <DemoLink placement="hero" service="aula_lista_ia">
-            Conocer AulaLista IA
+          <DemoLink placement="hero" service={featuredService.slug}>
+            Solicitar una demo para mi colegio
           </DemoLink>
-          <a href="#servicios" className={styles.heroExplore}>
-            Explorar servicios <span aria-hidden="true">↓</span>
+          <a href="#como-funciona" className={styles.heroExplore}>
+            Ver cómo funciona <span aria-hidden="true">↓</span>
           </a>
         </div>
         <p className={styles.support}>
-          Para docentes y colegios · AulaLista IA disponible para demo
+          Para directores, subdirectores y comités de gestión pedagógica ·{" "}
+          {featuredService.status}
         </p>
       </div>
       <div className={styles.heroArt}>
@@ -95,18 +99,150 @@ export function Hero() {
           ✳
         </span>
         <span className={`${styles.artChip} ${styles.chipTeacher}`}>
-          ◎ Criterio docente
+          ◎ Criterio directivo
         </span>
         <span className={`${styles.artChip} ${styles.chipAI}`}>
-          ✧ Inteligencia artificial
+          ✧ CNEB + IA
         </span>
         <div className={styles.artNote}>
           <span aria-hidden="true">↗</span>
           <p>
-            La tecnología como apoyo.
+            La IA revisa y fundamenta.
             <br />
-            <strong>Tu aula como punto de partida.</strong>
+            <strong>Tú pides correcciones o apruebas.</strong>
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+export function LeaderChallenge() {
+  return (
+    <section
+      id="reto"
+      className={`${styles.container} ${styles.challenge}`}
+      aria-labelledby="challenge-title"
+    >
+      <div className={styles.sectionIntro} data-reveal>
+        <div>
+          <p className={styles.eyebrow}>01 / EL RETO</p>
+          <h2 id="challenge-title">
+            Revisar la planificación es parte de tu gestión.
+            <br />
+            <span className={styles.serif}>El tiempo no siempre alcanza.</span>
+          </h2>
+        </div>
+        <p>
+          Lo que dicen las normas y estudios del MINEDU sobre el trabajo
+          directivo. Cada dato enlaza a su fuente.
+        </p>
+      </div>
+      <ul className={styles.factGrid} data-reveal>
+        {leaderFacts.map((fact) => (
+          <li key={fact.figure} className={styles.factCard}>
+            <strong className={styles.factFigure}>{fact.figure}</strong>
+            <h3>{fact.title}</h3>
+            <p>{fact.text}</p>
+            <a href={fact.href} target="_blank" rel="noopener noreferrer">
+              Fuente: {fact.source} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+const reviewSteps = [
+  [
+    "Comparte el contexto",
+    "Sube los documentos de tu institución para que la revisión parta de tu realidad y no de un formato genérico.",
+  ],
+  [
+    "Carga las sesiones",
+    "Reúne en un solo lugar las sesiones de aprendizaje de tus docentes.",
+  ],
+  [
+    "Recibe observaciones fundamentadas",
+    "EduKole revisa cada sesión según el CNEB y te explica en qué se basa cada observación.",
+  ],
+  [
+    "Pide correcciones o aprueba",
+    "Tú decides qué se corrige y qué se aprueba. EduKole no aprueba nada por ti.",
+  ],
+];
+const principles = [
+  [
+    "La aprobación es tuya",
+    "La IA propone y fundamenta. La decisión sobre cada sesión queda en manos del director o del equipo directivo.",
+  ],
+  [
+    "Un apoyo, no un reemplazo",
+    "Complementa las rúbricas e instrumentos de monitoreo que ya usa tu colegio. No sustituye el acompañamiento al docente.",
+  ],
+  [
+    "Datos cuidados",
+    "Trabajamos con sesiones que la institución autoriza y protegemos los datos personales de docentes y estudiantes.",
+  ],
+];
+const audiences = [
+  ["Colegios privados", "Directores, subdirectores y coordinadores académicos."],
+  ["Instituciones públicas", "Directores y comités de gestión pedagógica."],
+  ["UGEL y redes educativas", "Especialistas que acompañan a los directores."],
+];
+export function HowItWorks() {
+  return (
+    <section
+      id="como-funciona"
+      className={styles.howSection}
+      aria-labelledby="how-title"
+    >
+      <div className={styles.container}>
+        <div data-reveal>
+          <p className={styles.eyebrow}>02 / CÓMO FUNCIONA</p>
+          <h2 id="how-title" className={styles.howTitle}>
+            Del documento{" "}
+            <span className={styles.serif}>a tu decisión.</span>
+          </h2>
+          <p className={styles.howLead}>{featuredService.description}</p>
+        </div>
+        <ol className={`${styles.steps} ${styles.reviewSteps}`} data-reveal>
+          {reviewSteps.map(([title, text], i) => (
+            <li key={title}>
+              <span className={styles.stepNumber}>0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className={styles.howGrid}>
+          <div className={styles.principles} data-reveal>
+            {principles.map(([title, text], i) => (
+              <div className={styles.value} key={title}>
+                <span>0{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className={styles.audienceCard} data-reveal>
+            <span className={styles.canvasLabel}>PENSADO PARA</span>
+            <ul>
+              {audiences.map(([title, text]) => (
+                <li key={title}>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+            <DemoLink placement="service" service={featuredService.slug}>
+              Solicitar una demo
+            </DemoLink>
+            <span className={styles.audienceStatus}>
+              <span className={styles.dot} /> {featuredService.status}
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -117,10 +253,10 @@ export function MvpVideo() {
     <section id="mvp" className={`${styles.container} ${styles.videoSection}`} aria-labelledby="mvp-title">
       <div className={styles.videoIntro} data-reveal>
         <div>
-          <p className={styles.eyebrow}>CONOCE NUESTRO MVP</p>
-          <h2 id="mvp-title">De la idea <span className={styles.serif}>a tu aula.</span></h2>
+          <p className={styles.eyebrow}>PARA TUS DOCENTES · AULALISTA IA</p>
+          <h2 id="mvp-title">De la idea <span className={styles.serif}>al aula.</span></h2>
         </div>
-        <p>Así se ve AulaLista IA en acción. Dale play y conoce nuestra propuesta.</p>
+        <p>Así se ve AulaLista IA, nuestra herramienta para que los docentes preparen sus sesiones. Dale play y conoce la propuesta.</p>
       </div>
       <VideoPlayer />
       <a className={styles.videoFallback} href="https://www.youtube.com/watch?v=OoY5uN0cuL0" target="_blank" rel="noopener noreferrer">También puedes verlo en YouTube ↗</a>
@@ -151,21 +287,20 @@ export function Services() {
       <div className={styles.container}>
         <div className={styles.sectionIntro} data-reveal>
           <div>
-            <p className={styles.eyebrow}>01 / SERVICIOS</p>
+            <p className={styles.eyebrow}>03 / MÁS LÍNEAS EDUCATIVAS</p>
             <h2 id="services-title">
-              Más ideas para enseñar.
+              Más apoyo para tu equipo.
               <br />
-              <span className={styles.serif}>Más espacio para crear.</span>
+              <span className={styles.serif}>Más espacio para enseñar.</span>
             </h2>
           </div>
           <p>
-            Tres líneas educativas.{" "}
-            <br />
-            Un mismo punto de partida: tu aula.
+            Además de la revisión de sesiones, EduKole desarrolla otras líneas
+            para acompañar a tus docentes.
           </p>
         </div>
         <div className={styles.serviceStack}>
-          {services.map((service, index) => (
+          {moreServices.map((service, index) => (
             <article
               key={service.slug}
               data-service-motion
@@ -275,7 +410,7 @@ export function About() {
       aria-labelledby="about-title"
     >
       <div className={styles.aboutHeading} data-reveal>
-        <p className={styles.eyebrow}>02 / NOSOTROS</p>
+        <p className={styles.eyebrow}>04 / NOSOTROS</p>
         <h2 id="about-title">
           La educación es humana.
           <br />
@@ -283,8 +418,8 @@ export function About() {
         </h2>
         <p>
           Somos EduKole. Desarrollamos propuestas educativas con tecnología e
-          inteligencia artificial para apoyar a docentes y colegios en su día a
-          día.
+          inteligencia artificial para que directores, docentes y colegios
+          dediquen más tiempo a lo pedagógico.
         </p>
       </div>
       <div className={styles.aboutGrid}>
@@ -303,11 +438,11 @@ export function About() {
             </span>
           </p>
           <div className={styles.purposeEquation}>
-            <span>Docentes</span>
+            <span>Criterio directivo</span>
             <span aria-hidden="true">+</span>
             <span>IA</span>
             <span aria-hidden="true">→</span>
-            <span>Posibilidades</span>
+            <span>Mejores decisiones</span>
           </div>
           <span className={styles.canvasFooter}>
             Las personas en el centro, siempre.
@@ -320,8 +455,8 @@ export function About() {
           {[
             [
               "01",
-              "Acompañar tu trabajo",
-              "Buscamos que la IA sea un apoyo para preparar propuestas educativas, con espacio para tu revisión y adaptación.",
+              "Acompañar tu gestión",
+              "Buscamos que la IA te ayude a revisar y fundamentar, con espacio para tu criterio y tu decisión.",
             ],
             [
               "02",
@@ -331,7 +466,7 @@ export function About() {
             [
               "03",
               "Construir con sentido",
-              "Queremos acercar la tecnología a las necesidades de docentes y colegios, con claridad sobre lo que cada propuesta puede ofrecer.",
+              "Queremos acercar la tecnología a las necesidades de directores, docentes y colegios, con claridad sobre lo que cada propuesta puede ofrecer.",
             ],
           ].map(([number, title, text]) => (
             <div className={styles.value} key={number}>
@@ -356,7 +491,7 @@ export function Allies() {
     >
       <div className={styles.container}>
         <div className={styles.alliesHeading} data-reveal>
-          <p className={styles.eyebrow}>03 / ALIADOS</p>
+          <p className={styles.eyebrow}>05 / ALIADOS</p>
           <h2 id="allies-title">
             Las ideas crecen <span className={styles.serif}>en compañía.</span>
           </h2>
@@ -418,8 +553,8 @@ export function Allies() {
 export function DemoSteps() {
   const steps = [
     [
-      "Cuéntanos qué te interesa",
-      "Elige la línea educativa que quieres conocer.",
+      "Cuéntanos sobre tu colegio",
+      "Elige la línea que quieres conocer y, si quieres, el nombre de tu institución.",
     ],
     [
       "Elige cómo conversar",
@@ -433,7 +568,7 @@ export function DemoSteps() {
   return (
     <section className={styles.stepsSection} aria-labelledby="steps-title">
       <div className={styles.container} data-reveal>
-        <p className={styles.eyebrow}>04 / EL SIGUIENTE PASO</p>
+        <p className={styles.eyebrow}>06 / EL SIGUIENTE PASO</p>
         <h2 id="steps-title">
           De la curiosidad{" "}
           <span className={styles.serif}>a la conversación.</span>
@@ -461,10 +596,11 @@ export function Footer() {
             <p>
               Educación, tecnología y posibilidades.
               <br />
-              Para docentes y colegios.
+              Para directores, docentes y colegios.
             </p>
           </div>
           <nav aria-label="Explorar EduKole" className={styles.footerLinks}>
+            <a href="#como-funciona">Cómo funciona</a>
             <a href="#servicios">Servicios</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#aliados">Aliados</a>
