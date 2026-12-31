@@ -25,7 +25,14 @@ const component = new Function("React", "useState", "useSyncExternalStore", "Goo
   `${compiled}; return AnalyticsConsent;`)(React,
   initial => { const i = cursor++; if (!(i in states)) states[i] = initial; return [states[i], value => { states[i] = value; }]; },
   (_subscribe, read, server) => hydrated ? read() : server(), GA, {});
-const render = (gaId = "G-919EY3HVWT") => { cursor = 0; return component({ gaId }); };
+// The layout must use the shared constant, so the tag and these checks never drift apart.
+const analytics = await readFile("app/lib/analytics.ts", "utf8");
+const configuredId = analytics.match(/gaMeasurementId = "(G-[A-Z0-9]+)"/)?.[1];
+assert.ok(configuredId, "app/lib/analytics.ts defines gaMeasurementId");
+const layout = await readFile("app/layout.tsx", "utf8");
+assert.match(layout, /<AnalyticsConsent gaId=\{gaMeasurementId\} \/>/, "Layout uses gaMeasurementId");
+assert.ok(!/G-[A-Z0-9]{6,}/.test(layout), "Layout has no hardcoded GA4 ID");
+const render = (gaId = configuredId) => { cursor = 0; return component({ gaId }); };
 function nodes(tree) { return tree && typeof tree === "object" ? [tree, ...tree.children.flat(Infinity).flatMap(nodes)] : []; }
 const tags = tree => nodes(tree).filter(node => node.type === GA);
 const click = (tree, label) => nodes(tree).find(node => node.type === "button" && node.children.includes(label)).props.onClick();
@@ -36,11 +43,11 @@ hydrated = true;
 assert.equal(tags(render()).length, 0, "No analytics before consent");
 click(render(), "Rechazar");
 assert.equal(tags(render()).length, 0);
-assert.equal(window["ga-disable-G-919EY3HVWT"], true);
+assert.equal(window[`ga-disable-${configuredId}`], true);
 click(render(), "Cookies analíticas");
 click(render(), "Aceptar analítica");
 assert.equal(tags(render()).length, 1, "Exactly one integration after acceptance");
-assert.equal(window["ga-disable-G-919EY3HVWT"], false);
+assert.equal(window[`ga-disable-${configuredId}`], false);
 states = [];
 assert.equal(tags(render()).length, 1, "Remember acceptance after remount");
 click(render(), "Cookies analíticas");

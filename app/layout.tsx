@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AnalyticsConsent } from "./components/analytics-consent";
 import { siteTitle as title, siteDescription as description, siteUrl } from "./lib/seo";
+import { gaMeasurementId } from "./lib/analytics";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "EduKole",
@@ -46,7 +47,7 @@ export default function RootLayout({
     <html lang="es">
       <body>
         {children}
-        <AnalyticsConsent gaId="G-919EY3HVVT" />
+        <AnalyticsConsent gaId={gaMeasurementId} />
       </body>
     </html>
   );
