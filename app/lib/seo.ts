@@ -1,9 +1,9 @@
 import { contactEmail } from "./content";
 
 export const siteUrl = "https://edukolea.com/";
-export const siteTitle = "AulaLista IA | Sesiones de aprendizaje con IA · EduKole";
+export const siteTitle = "EduKole | Revisión de sesiones de aprendizaje con IA para directores";
 export const siteDescription =
-  "Crea sesiones de aprendizaje con inteligencia artificial y adáptalas a tu aula. Conoce AulaLista IA de EduKole y solicita una demo para docentes y colegios.";
+  "EduKole ayuda a directores y equipos directivos a revisar las sesiones de aprendizaje de sus docentes según el CNEB, con observaciones fundamentadas. La aprobación siempre es del director. Solicita una demo.";
 
 // Only verified information also presented on the landing page.
 export const structuredData = {
@@ -16,7 +16,7 @@ export const structuredData = {
       url: siteUrl,
       logo: { "@type": "ImageObject", url: `${siteUrl}brand-icon.png`, width: 192, height: 192 },
       email: contactEmail,
-      description: "Propuestas educativas con tecnología e inteligencia artificial para docentes y colegios.",
+      description: "Herramientas con inteligencia artificial para que directores, docentes y colegios revisen y preparen sesiones de aprendizaje.",
     },
     {
       "@type": "WebSite",

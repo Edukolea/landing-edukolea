@@ -16,12 +16,12 @@ const resource = async path => {
 };
 assert.match(html, /<html[^>]*lang="es"/);
 assert.equal((html.match(/<h1\b/g) || []).length, 1, "Exactly one H1");
-for (const content of ["Crea sesiones de aprendizaje", "AulaLista IA", "Kolea en Pares", "Kolea Reporta", "nombre provisional", "contacto@edukolea.com"]) {
+for (const content of ["Revisa las sesiones de tu colegio", "CNEB", "La decisión final siempre es tuya", "Revisión de sesiones con IA", "AulaLista IA", "Kolea en Pares", "Kolea Reporta", "nombre provisional", "contacto@edukolea.com"]) {
   assert.ok(html.includes(content), `Initial HTML contains ${content}`);
 }
-assert.match(html, /<title>AulaLista IA \| Sesiones de aprendizaje con IA · EduKole<\/title>/);
+assert.match(html, /<title>EduKole \| Revisión de sesiones de aprendizaje con IA para directores<\/title>/);
 assert.match(html, /<link rel="canonical" href="https:\/\/edukolea.com\/"/);
-assert.match(html, /<meta name="description" content="Crea sesiones/);
+assert.match(html, /<meta name="description" content="EduKole ayuda a directores/);
 assert.match(html, /<meta property="og:image" content="https:\/\/edukolea.com\/og-edukole.png"/);
 assert.match(html, /<meta name="robots" content="index, follow"/);
 const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -42,8 +42,9 @@ assert.match(html, /name="_honey"/);
 assert.ok(!html.includes('name="_captcha"'), "No obsolete provider options");
 assert.ok(!html.includes("koedukoperu@gmail.com"), "No old contact address");
 assert.ok(!html.includes("/_next/image?"), "No server image optimization");
-for (const id of ["servicios", "nosotros", "aliados"]) assert.ok(html.includes(`id="${id}"`));
-for (const slug of ["aula_lista_ia", "kolea_en_pares", "kolea_reporta"]) assert.ok(html.includes(`?servicio=${slug}#demo`), "Every service preselects the form");
+for (const id of ["reto", "como-funciona", "servicios", "nosotros", "aliados"]) assert.ok(html.includes(`id="${id}"`));
+for (const slug of ["revision_sesiones", "aula_lista_ia", "kolea_en_pares", "kolea_reporta"]) assert.ok(html.includes(`?servicio=${slug}#demo`), "Every service preselects the form");
+for (const source of ["repositorio.minedu.gob.pe", "oei.int", "elperuano.pe"]) assert.ok(html.includes(source), `Leader facts link to ${source}`);
 assert.equal((html.match(/<summary>Explorar /g) || []).length, 3, "Three keyboard/touch disclosures");
 for (const href of html.matchAll(/href="#([^"<]+)"/g)) {
   assert.ok(html.includes(`id="${href[1]}"`), `Anchor #${href[1]} resolves`);

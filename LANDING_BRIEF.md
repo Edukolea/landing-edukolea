@@ -1,3 +1,5 @@
+> Actualización del 31/12/2026: el público prioritario del mensaje pasa a ser **directores y equipos directivos** (también comités de gestión pedagógica y UGEL). La oferta principal es la revisión de sesiones de aprendizaje con IA según el CNEB, con la aprobación siempre en manos del director. AulaLista IA, Kolea en Pares y Kolea Reporta se muestran como líneas adicionales. Los datos de la sección «El reto» vienen de fuentes públicas enlazadas en `app/lib/content.ts` (`leaderFacts`).
+
 > Actualización de implementación: el despliegue vigente es Next.js en Vercel con Nodemailer y la API /api/contacto/. Las referencias originales a GitHub Pages y receptor externo quedan como antecedente de planificación; consultar README.md para la configuración actual.
 
 # EduKole: brief de landing

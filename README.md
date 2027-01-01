@@ -74,7 +74,7 @@ Con el `.env` local, DNS, TLS y autenticación SMTP pasaron. El servidor SMTP ac
 
 ## Contenido y medición
 
-Se mantienen identidad visual, Servicios con preselección y detalles accesibles, Nosotros y los tres logos originales de Aliados. AulaLista IA está disponible para demo; las otras líneas conservan su alcance/disponibilidad por confirmar. Las animaciones respetan movimiento reducido. Los eventos de interacción existentes siguen siendo locales y no incluyen datos del formulario. GA4 mide visitas únicamente con consentimiento analítico, como se explica abajo. Las UTM permitidas se conservan en sessionStorage y no se incluyen en los correos.
+Se mantienen identidad visual, Servicios con preselección y detalles accesibles, Nosotros y los logos de Aliados. El mensaje principal está dirigido a directores: portada, «El reto» (datos con fuente en `leaderFacts` de `app/lib/content.ts`) y «Cómo funciona» presentan la revisión de sesiones con IA (`revision_sesiones`, piloto en preparación). AulaLista IA sigue disponible para demo; Kolea en Pares y Kolea Reporta conservan su alcance/disponibilidad por confirmar. Las animaciones respetan movimiento reducido. Los eventos de interacción existentes siguen siendo locales y no incluyen datos del formulario. GA4 mide visitas únicamente con consentimiento analítico, como se explica abajo. Las UTM permitidas se conservan en sessionStorage y no se incluyen en los correos.
 
 Referencias: [SMTP en Vercel](https://vercel.com/kb/guide/serverless-functions-and-smtp), [Nodemailer SMTP](https://nodemailer.com/smtp) y guías locales de Next.js en `node_modules/next/dist/docs/`.
 

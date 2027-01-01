@@ -2,7 +2,7 @@
 export type Placement = "hero" | "nav" | "service" | "footer";
 type Event =
   | { event: "demo_cta_click"; placement: Placement }
-  | { event: "service_interest_select"; service_slug: "aula_lista_ia" | "kolea_en_pares" | "kolea_reporta" }
+  | { event: "service_interest_select"; service_slug: "revision_sesiones" | "aula_lista_ia" | "kolea_en_pares" | "kolea_reporta" }
   | { event: "contact_outbound_click"; contact_method: "email" | "whatsapp" };
 export function measure(detail: Event) {
   window.dispatchEvent(new CustomEvent("edukole:measurement", { detail }));

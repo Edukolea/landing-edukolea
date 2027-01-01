@@ -1645,3 +1645,42 @@
   .videoIntro > p { max-width: none; font-size: 13px; }
   .videoFrame { border-radius: 12px; }
 }
+/* Directors: "El reto" facts and "Cómo funciona" review flow. */
+.challenge { padding-block: 10px 90px; }
+.factGrid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 0; margin: 0; }
+.factCard { display: flex; flex-direction: column; gap: 10px; background: white; border: 1px solid #dce4d5; border-radius: 18px; padding: 28px 26px 24px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.factCard:hover { transform: translateY(-5px); border-color: var(--lime); box-shadow: 0 12px 30px #364e4812; }
+.factFigure { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: clamp(34px, 3.6vw, 46px); letter-spacing: -1.2px; line-height: 1; }
+.factCard h3 { font-size: 17px; font-weight: 500; letter-spacing: -.3px; margin: 0; }
+.factCard p { font-size: 13px; margin: 0; }
+.factCard a { margin-top: auto; padding-top: 12px; font-size: 11px; font-weight: 700; text-decoration: none; }
+.factCard a:hover { text-decoration: underline; }
+.howSection { background: #eef3e9; border-block: 1px solid var(--stone); padding-block: 80px; margin-bottom: 70px; }
+.howTitle { font-size: clamp(35px, 4vw, 50px); font-weight: 400; letter-spacing: -1.7px; line-height: 1.12; margin-bottom: 18px; }
+.howLead { font-size: 15px; max-width: 620px; margin-bottom: 0; }
+.reviewSteps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.howGrid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; margin-top: 56px; }
+.audienceCard { background: var(--forest); color: var(--paper); border-radius: 18px 100px 18px 18px; padding: 36px 34px 30px; display: flex; flex-direction: column; gap: 18px; }
+.audienceCard ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.audienceCard li { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid #758b7c; }
+.audienceCard li strong { font-size: 17px; font-weight: 500; }
+.audienceCard li span { font-size: 13px; color: #cfeac6; }
+.audienceCard .button { align-self: start; }
+.audienceCard :focus-visible { outline-color: var(--lime); }
+.audienceStatus { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+.audienceStatus .dot { background: var(--lime); }
+@media (max-width: 1000px) {
+  .reviewSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .howGrid { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 760px) {
+  .challenge { padding-bottom: 56px; }
+  .factGrid { grid-template-columns: 1fr; gap: 14px; }
+  .factCard { padding: 22px 20px 20px; }
+  .howSection { padding-block: 56px; margin-bottom: 40px; }
+  .reviewSteps { grid-template-columns: 1fr; gap: 24px; }
+  .audienceCard { border-radius: 18px 60px 18px 18px; padding: 28px 22px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .factCard:hover { transform: none; }
+}

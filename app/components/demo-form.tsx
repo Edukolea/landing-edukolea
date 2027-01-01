@@ -153,15 +153,15 @@ export function DemoForm() {
       aria-labelledby="demo-title"
     >
       <div className={styles.demoIntro} data-reveal>
-        <p className={styles.eyebrow}>05 / CONVERSEMOS</p>
+        <p className={styles.eyebrow}>07 / CONVERSEMOS</p>
         <h2 id="demo-title">
-          Tu próxima
+          Más tiempo para
           <br />
-          <span className={styles.serif}>idea empieza aquí.</span>
+          <span className={styles.serif}>lo pedagógico.</span>
         </h2>
         <p>
-          Cuéntanos qué te interesa. Exploremos juntos cómo la inteligencia
-          artificial puede acompañar tu trabajo educativo.
+          Cuéntanos sobre tu colegio y coordinemos una demo. Te mostramos cómo
+          EduKole puede acompañar la revisión de las sesiones de tus docentes.
         </p>
         <div className={styles.contactOptions}>
           <ContactLink method="email">contacto@edukolea.com</ContactLink>
@@ -187,7 +187,7 @@ export function DemoForm() {
             ↗
           </span>
           <div>
-            <h3>Conozcamos tu aula</h3>
+            <h3>Conozcamos tu colegio</h3>
             <p>Completa tus datos y coordinemos una demo.</p>
           </div>
         </div>
@@ -252,8 +252,8 @@ export function DemoForm() {
                 <option value="" disabled>
                   Selecciona tu perfil
                 </option>
-                <option value="docente">Docente</option>
                 <option value="directivo">Directivo/a</option>
+                <option value="docente">Docente</option>
                 <option value="otro">Otro</option>
               </select>
             </div>
